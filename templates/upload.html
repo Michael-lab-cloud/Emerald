@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume | Emerald</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8f6;
+            color: #183b30;
+        }
+
+        header {
+            background: #087f5b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        main {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 40px;
+            background: white;
+            text-align: center;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px #00000012;
+        }
+
+        input {
+            margin: 25px 0;
+            padding: 12px;
+        }
+
+        button {
+            padding: 14px 28px;
+            background: #087f5b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #065f46;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Emerald</h1>
+        <p>Resume Scanner & Job Matcher</p>
+    </header>
+
+    <main>
+        <h2>Upload Your Resume</h2>
+        <p>Select your resume to begin analyzing your skills.</p>
+
+        <form action="/upload" method="POST"
+              enctype="multipart/form-data">
+            <input type="file" name="resume"
+                   accept=".pdf,.docx" required>
+            <div>
+                <button type="submit">Analyze Resume</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

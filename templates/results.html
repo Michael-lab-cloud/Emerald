@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Results | Emerald</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8f6;
+            color: #183b30;
+        }
+
+        header {
+            background: #087f5b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        main {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px #00000012;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .success {
+            text-align: center;
+            color: #087f5b;
+        }
+
+        .skill {
+            background: #e6f5ed;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        .button {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+            padding: 14px 25px;
+            background: #087f5b;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    
+.progress-fill {
+    background: #087f5b;
+    width: var(--match-width);
+    height: 100%;
+}
+</style>
+</head>
+
+<body>
+    <header>
+        <h1>Emerald</h1>
+        <p>Resume Scanner & Job Matcher</p>
+    </header>
+
+    <main>
+        <h2>Resume Analysis Results</h2>
+
+        <p class="success">
+            Your resume was analyzed successfully!
+        </p>
+
+        <h3>Skills Identified</h3>
+
+        {% if skills %}
+            {% for skill in skills %}
+                <div class="skill">
+                    &#10003; {{ skill }}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No matching skills were identified.</p>
+        {% endif %}
+
+
+<h3>Recommended Jobs</h3>
+
+{% if jobs %}
+    {% for job in jobs %}
+        <div class="skill">
+            <h3>{{ job.job_title }}</h3>
+
+            <p>
+                Skill Match:
+                <strong>{{ job.match_percentage }}%</strong>
+            </p>
+
+            <div style="background: #d1e7dd;
+                        border-radius: 10px;
+                        height: 12px;
+                        overflow: hidden;">
+
+               
+<div class="progress-fill"
+     style="--match-width: {{ job.match_percentage }}%;">
+</div>
+
+            </div>
+
+            <p>
+                <strong>Matching Skills:</strong>
+                {{ job.matched_skills | join(", ") }}
+            </p>
+            
+<p>
+    <strong>Skills Not Detected:</strong>
+    {% if job.missing_skills %}
+        {{ job.missing_skills | join(", ") }}
+    {% else %}
+        None — all listed skills matched!
+    {% endif %}
+</p>
+
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No matching jobs found yet.</p>
+{% endif %}
+
+        <a href="/upload" class="button">
+            Analyze Another Resume
+        </a>
+    </main>
+</body>
+</html>
