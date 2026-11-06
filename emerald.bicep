@@ -36,3 +36,11 @@ resource webApp 'Microsoft.Web/sites@2023-12-01' = {
     httpsOnly: true
   }
 }
+// Azure Front Door Standard
+resource frontDoorProfile 'Microsoft.Cdn/profiles@2024-02-01' = {
+  name: 'afd-emerald-global'
+  location: 'global'
+  sku: {
+    name: 'Standard_AzureFrontDoor'
+  }
+}
