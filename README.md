@@ -37,3 +37,15 @@ Michael Zewde
 
 ## Academic Project
 George Brown College — Cloud Computing
+## Azure Multi-Region Architecture
+
+Primary region: West US
+Secondary region: Norway East
+
+Both regions passed Azure provider-level
+deployment validation on November 6, 2026.
+
+Azure Front Door will be used for health
+checks and automatic regional failover.
+
+Deployment status: Not yet deployed.
