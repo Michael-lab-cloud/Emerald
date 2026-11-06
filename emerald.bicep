@@ -5,7 +5,7 @@ targetScope = 'resourceGroup'
 param location string = 'westus'
 
 @description('Name of the App Service Plan')
-param appServicePlanName string = 'asp-emerald-westus'
+param appServicePlanName string = 'asp-emerald-${location}'
 
 resource appServicePlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: appServicePlanName
@@ -21,7 +21,7 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2023-12-01' = {
 }
 
 @description('Name of the Emerald Web App')
-param webAppName string = 'emerald-resume-westus'
+param webAppName string = 'emerald-resume-${location}'
 
 resource webApp 'Microsoft.Web/sites@2023-12-01' = {
   name: webAppName
