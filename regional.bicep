@@ -30,9 +30,10 @@ resource webApp 'Microsoft.Web/sites@2023-12-01' = {
   properties: {
     serverFarmId: appServicePlan.id
     siteConfig: {
-      linuxFxVersion: 'PYTHON|3.13'
-      alwaysOn: true
-    }
+  linuxFxVersion: 'PYTHON|3.13'
+  alwaysOn: true
+  appCommandLine: 'gunicorn --bind 0.0.0.0:8000 app:app'
+}
     httpsOnly: true
   }
 }
