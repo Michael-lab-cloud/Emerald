@@ -22,8 +22,8 @@ resource originGroup 'Microsoft.Cdn/profiles/originGroups@2024-02-01' = {
       successfulSamplesRequired: 3
     }
     healthProbeSettings: {
-      probePath: '/'
-      probeRequestType: 'HEAD'
+      probePath: '/health'
+      probeRequestType: 'GET'
       probeProtocol: 'Https'
       probeIntervalInSeconds: 120
     }

@@ -5,6 +5,9 @@ from skills_analyzer import analyze_skills
 from job_matcher import match_jobs
 
 app = Flask(__name__)
+@app.route('/health')
+def health():
+    return {'status': 'healthy'}, 200
 
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
