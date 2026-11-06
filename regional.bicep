@@ -33,6 +33,12 @@ resource webApp 'Microsoft.Web/sites@2023-12-01' = {
   linuxFxVersion: 'PYTHON|3.13'
   alwaysOn: true
   appCommandLine: 'gunicorn --bind 0.0.0.0:8000 app:app'
+   appSettings: [
+    {
+      name: 'SCM_DO_BUILD_DURING_DEPLOYMENT'
+      value: 'true'
+    }
+  ]
 }
     httpsOnly: true
   }
