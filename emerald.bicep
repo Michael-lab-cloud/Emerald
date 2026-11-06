@@ -62,3 +62,33 @@ resource originGroup 'Microsoft.Cdn/profiles/originGroups@2024-02-01' = {
     sessionAffinityState: 'Disabled'
   }
 }
+
+resource primaryOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2024-02-01' = {
+  parent: originGroup
+  name: 'origin-westus'
+  properties: {
+    hostName: '${webAppName}.azurewebsites.net'
+    originHostHeader: '${webAppName}.azurewebsites.net'
+    httpPort: 80
+    httpsPort: 443
+    priority: 1
+    weight: 1000
+    enabledState: 'Enabled'
+    enforceCertificateNameCheck: true
+  }
+}
+
+resource backupOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2024-02-01' = {
+  parent: originGroup
+  name: 'origin-norwayeast'
+  properties: {
+    hostName: 'emerald-resume-norwayeast.azurewebsites.net'
+    originHostHeader: 'emerald-resume-norwayeast.azurewebsites.net'
+    httpPort: 80
+    httpsPort: 443
+    priority: 2
+    weight: 1000
+    enabledState: 'Enabled'
+    enforceCertificateNameCheck: true
+  }
+}
