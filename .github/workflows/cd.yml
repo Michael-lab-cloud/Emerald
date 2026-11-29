@@ -1,0 +1,71 @@
+﻿name: Emerald CD
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy to Azure (may incur charges)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: emerald-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Verify Azure access
+        run: az account show --query state -o tsv
+
+      - name: Package Flask application
+        if: inputs.deploy
+        run: |
+          zip -r emerald.zip app.py database.py save_analysis.py job_matcher.py resume_scanner.py skills_analyzer.py requirements.txt templates
+
+      - name: Deploy West US frontend
+        if: inputs.deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: emerald-resume-westus
+          package: emerald.zip
+
+      - name: Deploy Norway East frontend
+        if: inputs.deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: emerald-resume-norwayeast
+          package: emerald.zip
+
+      - name: Deploy West US Functions
+        if: inputs.deploy
+        uses: Azure/functions-action@v1
+        with:
+          app-name: emerald-functions-westus26
+          package: azure-functions
+          remote-build: true
+
+      - name: Deploy Norway East Functions
+        if: inputs.deploy
+        uses: Azure/functions-action@v1
+        with:
+          app-name: emerald-functions-norwayeast26
+          package: azure-functions
+          remote-build: true

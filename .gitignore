@@ -7,3 +7,41 @@ __pycache__/
 .vscode/
 emerald.json
 regional.json
+
+# Python environment
+.venv/
+.python_packages/
+__pycache__/
+*.pyc
+
+# Secrets and local settings
+.env
+.env.*
+local.settings.json
+*.pem
+*.key
+*.pfx
+
+# Deployment packages and backups
+*.zip
+deploy-check*/
+sql-error.json
+
+# Azurite local storage
+__azurite_db_*.json
+__blobstorage__/
+__queuestorage__/
+
+# Local development
+.vscode/
+*.log
+
+# Private resume data
+*.pdf
+*.docx
+
+# Local administrative scripts
+configure_sql_firewall*.ps1
+grant_sql_access.py
+verify_sql_user.py
+test_sql_connection.py

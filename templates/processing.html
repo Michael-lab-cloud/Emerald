@@ -1,0 +1,377 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Analyzing Resume | Emerald</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(
+                ellipse at top,
+                #e0f5e9,
+                #f5f8f6 70%
+            );
+            font-family: Inter, Arial, sans-serif;
+            color: #142d25;
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 470px;
+            text-align: center;
+        }
+
+        .brand {
+            font-size: 28px;
+            font-weight: 750;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: inline-grid;
+            place-items: center;
+            background: #075b43;
+            color: white;
+            border-radius: 9px;
+            width: 35px;
+            height: 35px;
+            font-size: 21px;
+        }
+
+        .dot {
+            color: #10b981;
+            margin-left: -8px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #dfece5;
+            border-radius: 24px;
+            padding: 40px 30px 28px;
+            box-shadow: 0 18px 60px #0b51300d;
+        }
+
+        .orbit {
+            width: 88px;
+            height: 88px;
+            border: 1px solid #c7e9d9;
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            position: relative;
+            display: grid;
+            place-items: center;
+        }
+
+        .orbit::after {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border: 2px solid transparent;
+            border-top-color: #059669;
+            border-radius: 50%;
+            animation: spin 1.8s linear infinite;
+        }
+
+        .inner {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            background: #edf9f2;
+            display: grid;
+            place-items: center;
+        }
+
+        .label {
+            font-size: 10px;
+            letter-spacing: 1.8px;
+            font-weight: 700;
+            color: #047857;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .label span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        h1 {
+            font-size: 29px;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin: 15px 0 12px;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #64766e;
+            margin: 0 auto;
+            max-width: 330px;
+        }
+
+        .track {
+            height: 4px;
+            background: #e9f3ed;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 30px 0 12px;
+        }
+
+        .track div {
+            height: 100%;
+            width: 35%;
+            background: linear-gradient(
+                90deg,
+                #a7f3d0,
+                #059669
+            );
+            border-radius: 8px;
+            animation: slide 2s ease-in-out infinite;
+        }
+
+        .wait {
+            font-size: 12px;
+            color: #71847b;
+        }
+
+        .divider {
+            height: 1px;
+            background: #edf1ee;
+            margin: 26px 0 18px;
+        }
+
+        .secure {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 11px;
+            color: #64766e;
+        }
+
+        .footer {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #84978c;
+            margin-top: 28px;
+        }
+
+        .retry {
+            display: none;
+            margin-top: 22px;
+            background: #075b43;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            50% { opacity: 0.35; }
+        }
+
+        @keyframes slide {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(290%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::after {
+                animation: none !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 32px 20px 24px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="wrapper">
+
+        <div class="brand">
+            <span class="logo">E</span>
+            emerald<span class="dot">.</span>
+        </div>
+
+        <div class="card" id="processing-card">
+
+            <div class="orbit" id="orbit">
+                <div class="inner">
+                    <svg width="32" height="32"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="#047857"
+                         stroke-width="1.5">
+
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2
+                                 2 0 0 0 2 2h12a2 2 0 0 0
+                                 2-2V8z"/>
+
+                        <path d="M14 2v6h6M8 13h8M8 17h5"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="label" id="label">
+                <span></span>
+                ANALYSIS IN PROGRESS
+            </div>
+
+            <h1 id="heading">
+                Discovering your potential.
+            </h1>
+
+            <p id="description">
+                We're analyzing your resume to uncover
+                your skills and find opportunities
+                that match your profile.
+            </p>
+
+            <div class="track" id="track">
+                <div></div>
+            </div>
+
+            <div class="wait" id="status" aria-live="polite">
+                Preparing your personalized results
+            </div>
+
+            <a href="{{ url_for('upload') }}"
+               class="retry"
+               id="retry">
+                Return to upload
+            </a>
+
+            <div class="divider"></div>
+
+            <div class="secure">
+                <svg width="14" height="14"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2">
+
+                    <rect x="5" y="10"
+                          width="14" height="11" rx="2"/>
+
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+
+                Secure cloud processing
+            </div>
+        </div>
+
+        <div class="footer">
+            EMERALD &nbsp; / &nbsp; RESUME INTELLIGENCE
+        </div>
+
+    </main>
+
+    <script>
+        let finished = false;
+        const started = Date.now();
+
+        function showError() {
+            finished = true;
+
+            document.getElementById("orbit").style.display = "none";
+            document.getElementById("track").style.display = "none";
+
+            document.getElementById("label").textContent =
+                "PROCESSING INTERRUPTED";
+
+            document.getElementById("heading").textContent =
+                "Let's try again.";
+
+            document.getElementById("description").textContent =
+                "We couldn't complete your resume analysis.";
+
+            document.getElementById("status").textContent =
+                "Please try again in a moment.";
+
+            document.getElementById("retry").style.display =
+                "inline-block";
+        }
+
+        async function checkResults() {
+            if (finished) return;
+
+            if (Date.now() - started > 180000) {
+                showError();
+                return;
+            }
+
+            try {
+                const response = await fetch(window.location.href, {
+                    cache: "no-store",
+                    credentials: "same-origin",
+                    signal: AbortSignal.timeout(10000)
+                });
+        if (response.status === 422) { window.location.reload(); return; }
+
+                if ([403, 404, 504].includes(response.status)) {
+                    showError();
+                    return;
+                }
+
+                if (response.ok) {
+                    const html = await response.text();
+
+                    const page = new DOMParser().parseFromString(
+                        html, "text/html"
+                    );
+
+                    if (!page.getElementById("processing-card")) {
+                        finished = true;
+                        window.location.reload();
+                        return;
+                    }
+                }
+
+            } catch (error) {
+                console.log("Waiting for connection...");
+            }
+
+            if (!finished) {
+                setTimeout(checkResults, 2000);
+            }
+        }
+
+        setTimeout(checkResults, 2000);
+    </script>
+</body>
+</html>

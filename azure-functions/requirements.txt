@@ -1,0 +1,6 @@
+azure-functions
+azure-identity==1.27.0
+azure-storage-blob==12.31.1
+pypdf==6.21.4
+python-docx==1.2.0
+pyodbc==5.5.0
