@@ -172,3 +172,32 @@ Michael Zewde
 George Brown College
 Cloud Computing - Work Integrated Project
 2026
+
+## Final Integration Test Results — November 29, 2026
+
+| Test | Result |
+|---|---|
+| GitHub CI validation | Passed |
+| Passwordless OIDC authentication | Passed |
+| CD deployment to all four applications | Passed |
+| Global HTTPS gateway | Passed |
+| West US resume processing | Passed |
+| Automatic failover to Norway East | Passed |
+| Backup region resume processing | Passed |
+| Automatic failback to West US | Passed |
+| PDF and DOCX processing | Passed |
+| Unauthorized result access rejection | Passed |
+| HTTP security headers | Passed |
+| Azure SQL persistence | Passed |
+| Duplicate database records | Zero |
+| Expired database records | Zero |
+
+### Known Limitations
+
+- SQL geo-replication was removed to conserve Azure student credits.
+- In-progress resume analyses cannot migrate between regions.
+- Scheduled SQL cleanup execution has not been independently verified.
+- Invalid-file rejection and poison-queue handling require further runtime testing.
+- Resume analysis uses rule-based matching rather than generative AI.
+- Infrastructure as Code covers selected resources, not the entire environment.
+
