@@ -2,7 +2,7 @@ const PRIMARY = "https://emerald-resume-westus.azurewebsites.net";
 const BACKUP = "https://emerald-resume-norwayeast.azurewebsites.net";
 
 // Keep disabled until our final integration test.
-const ROUTING_ENABLED = false;
+const ROUTING_ENABLED = true;
 
 async function healthy(origin) {
   try {
