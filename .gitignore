@@ -45,3 +45,18 @@ configure_sql_firewall*.ps1
 grant_sql_access.py
 verify_sql_user.py
 test_sql_connection.py
+
+# Additional private backup protection
+backup_sql_metadata.py
+Emerald-Backup/
+Emerald-Complete-Backup.zip
+*-settings.json
+*RBAC-Assignments.json
+*SQL-Metadata.json
+*Deployed-Infrastructure.json
+*Azure-Resources.json
+*.sql.bak
+*.bak
+
+# Allow the professional portfolio PDF
+!Emerald-Professional-Engineering-Portfolio.pdf
